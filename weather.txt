@@ -1,0 +1,55 @@
+code 1
+
+import requests
+
+def get_weather(city):
+    api_key = "bef6cfc1f7354faf9e8f1683d23ee170"  # Replace with your real key from openweathermap.org
+    url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
+
+    response = requests.get(url)
+    data = response.json()
+
+    # Check if API call was successful
+    if response.status_code == 200:
+        print("City:", data["name"])
+        print("Temperature:", data["main"]["temp"], "°C")
+        print("Wind Speed:", data["wind"]["speed"], "m/s")
+        print("Description:", data["weather"][0]["description"])
+    else:
+        print("Error:", data.get("message", "Unable to fetch weather data."))
+        print("Check if your API key or city name is correct.")
+
+# Example:
+city_name = input("Enter city name: ")
+get_weather(city_name)
+
+
+code 2
+
+import requests
+
+def get_weather(city):
+    city = city.replace(" ", "+")
+    url = f"https://wttr.in/{city}?format=j1"   # free API, no key required
+    resp = requests.get(url)
+    
+    if resp.status_code != 200:
+        print("Error fetching live weather data.")
+        return
+    
+    data = resp.json()
+    current = data['current_condition'][0]
+    
+    temp = current['temp_C']
+    wind_speed = current['windspeedKmph']
+    desc = current['weatherDesc'][0]['value']
+    
+    print(f"\n🌤 LIVE WEATHER REPORT 🌤")
+    print(f"City: {city.replace('+', ' ')}")
+    print(f"Temperature: {temp}°C")
+    print(f"Wind Speed: {wind_speed} m/s")
+    print(f"Description: {desc}")
+
+# --- Ask user for city name ---
+city_name = input("Enter city name: ")
+get_weather(city_name)

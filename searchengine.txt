@@ -1,0 +1,42 @@
+import os
+
+# --- Step 1: Folder containing static HTML pages ---
+folder = "C:/Users/admin/Desktop/pages"
+
+# --- Step 2: Read all HTML files and store their content ---
+documents = {}
+for file in os.listdir(folder):
+    if file.endswith(".html"):
+        with open(os.path.join(folder, file), "r", encoding="utf-8") as f:
+            documents[file] = f.read().lower()
+
+print("Indexed files:", list(documents.keys()))
+
+# --- Step 3: Simple search ---
+query = input("\nEnter your search query: ").lower()
+
+results = []
+for filename, content in documents.items():
+    if query in content:
+        results.append(filename)
+
+# --- Step 4: Display results ---
+if results:
+    print("\n Search Results:")
+    for r in results:
+        print("→", r)
+else:
+    print("\nNo pages found matching your query.")
+
+files :- (.html)
+About Me
+Hello! I am Jyoti Gavali, an Information Technology student passionate about web development, AI, and cloud computing.
+This website is a small project to demonstrate a simple search engine using Python.
+
+Contact Me
+If you would like to get in touch, you can email me at jyoti@example.com.
+Thank you for visiting my website!
+
+Welcome to My Simple Website
+This is the home page of my website. You can learn about me, my projects, and how to contact me.
+Feel free to explore the About and Contact pages to know more.

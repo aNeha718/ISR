@@ -1,0 +1,43 @@
+pip install opencv-python matplotlib
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Step 1: Read the image
+image_path = "C:/Users/admin/Desktop/img1.png "  # Change path as needed
+img = cv2.imread(image_path)
+
+if img is None:
+    print("Error: Image not found!")
+    exit()
+
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original Image")
+plt.axis("off")
+plt.show()
+
+# Step 2: Convert BGR (OpenCV format) to RGB
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# Step 3: Calculate histogram for each channel
+colors = ('r', 'g', 'b')
+plt.figure(figsize=(8, 5))
+for i, col in enumerate(colors):
+    hist = cv2.calcHist([img], [i], None, [256], [0, 256])
+    plt.plot(hist, color=col, linewidth=1.5)
+
+plt.title("Color Histogram (Feature Representation)")
+plt.xlabel("Pixel Intensity")
+plt.ylabel("Frequency")
+plt.grid(False)
+plt.tight_layout()
+plt.show()
+
+# Step 5: Print mean color values
+mean_colors = cv2.mean(img)[:3]
+print("Mean Color Values:")
+print(f" Red: {mean_colors[2]:.2f}")
+print(f" Green: {mean_colors[1]:.2f}")
+print(f" Blue: {mean_colors[0]:.2f}")
+

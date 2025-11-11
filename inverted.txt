@@ -1,0 +1,51 @@
+# ISR Practical - Document Retrieval using Inverted Files
+# CO4 – Distributed and Multimedia Information Retrieval
+
+import os
+import string
+
+# Step 1: Folder containing text files
+folder = "C:/Users/admin/Downloads/inverted"   # <-- folder must contain your 5 .txt files
+files = [f for f in os.listdir(folder) if f.endswith('.txt')]
+
+# Step 2: Build Inverted Index
+inverted_index = {}
+
+for file in files:
+    with open(os.path.join(folder, file), 'r', encoding='utf-8') as f:
+        text = f.read().lower()
+        text = text.translate(str.maketrans('', '', string.punctuation))  # remove punctuation
+        words = text.split()
+
+        for word in set(words):   # avoid duplicate entries for same word in one file
+            inverted_index.setdefault(word, []).append(file)
+
+print("\n Inverted Index Created Successfully!\n" + "-" * 60)
+
+# Step 3: Display a few index entries
+for word, docs in list(inverted_index.items())[:10]:
+    print(f"{word} → {docs}")
+
+# Step 4: Query Processing
+print("-" * 60)
+query = input("Enter a query term: ").lower().strip()
+
+if query in inverted_index:
+    print(f"\nDocuments containing '{query}':")
+    for doc in inverted_index[query]:
+        print(" -", doc)
+else:
+    print(f"\nNo documents found containing the term '{query}'.")
+
+
+
+files :-
+Machine learning models are widely used in data science and AI.
+
+AI is revolutionizing sports analytics by predicting player outcomes and team performance.
+
+Machine learning and deep learning are subsets of artificial intelligence.
+
+Sports events attract huge crowds and generate massive revenue worldwide.
+
+Data analytics and machine learning help in optimizing business decisions.

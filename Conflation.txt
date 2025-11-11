@@ -1,0 +1,60 @@
+# Conflation Algorithm: Generate Document Representative of a Text File
+# Using Stemming and Lemmatization
+
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from collections import Counter
+import os
+
+# ----------------------------------------------------------------------
+# Download required NLTK resources (run once)
+nltk.download('punkt')
+nltk.download('punkt_tab')   # <-- important for new NLTK versions
+nltk.download('stopwords')
+nltk.download('wordnet')
+# ----------------------------------------------------------------------
+
+# Step 1: Read or Create Input Text File
+filename = "Conflation.txt"
+
+if not os.path.exists(filename):
+    # Create a sample file if not found
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write("The children were playing happily in the garden. "
+                "They played games and connected with nature and their friends.")
+
+# Read file content
+with open(filename, 'r', encoding='utf-8') as file:
+    text = file.read()
+
+print("Original Text:\n", text)
+print("-" * 60)
+
+# Step 2: Tokenization and Cleaning
+tokens = word_tokenize(text.lower())
+stop_words = set(stopwords.words('english'))
+clean_tokens = [word for word in tokens if word.isalpha() and word not in stop_words]
+
+# Step 3: Stemming and Lemmatization
+stemmer = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+stemmed = [stemmer.stem(w) for w in clean_tokens]
+lemmatized = [lemmatizer.lemmatize(w) for w in clean_tokens]
+
+# Step 4: Display Results
+print("After Stemming:\n", ' '.join(stemmed))
+print("-" * 60)
+print("After Lemmatization:\n", ' '.join(lemmatized))
+print("-" * 60)
+
+# Step 5: Document Representative (Word Frequency)
+freq = Counter(stemmed)
+print("Document Representative (Top Words):")
+for word, count in freq.most_common(10):
+    print(f"{word}: {count}")
+
+file :-   The children were playing happily in the garden.
+They played games and connected with nature and their friends.

@@ -1,0 +1,77 @@
+# Single-Pass Clustering Algorithm for Text Documents (Improved)
+# Using TF-IDF and Cosine Similarity
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+import os
+import numpy as np
+
+# --- Step 1: Read multiple text files ---
+folder = "C:/Users/admin/Desktop/docs"   # Folder containing your text files
+documents = []
+filenames = []
+
+for file in os.listdir(folder):
+    if file.endswith(".txt"):
+        with open(os.path.join(folder, file), 'r', encoding='utf-8') as f:
+            documents.append(f.read())
+            filenames.append(file)
+
+# --- Step 2: Convert documents into TF-IDF vectors ---
+vectorizer = TfidfVectorizer(stop_words='english', lowercase=True)
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+# --- Step 3: Single-pass clustering (compare with all documents in cluster) ---
+threshold = 0.2  # Cosine similarity threshold
+clusters = []
+
+for i, doc_vector in enumerate(tfidf_matrix):
+    if not clusters:
+        clusters.append([i])
+    else:
+        added = False
+        for cluster in clusters:
+            # Compute similarity with all documents in the cluster
+            cluster_vectors = tfidf_matrix[cluster]
+            sims = cosine_similarity(doc_vector, cluster_vectors)
+            max_sim = np.max(sims)
+            if max_sim >= threshold:
+                cluster.append(i)
+                added = True
+                break
+        if not added:
+            clusters.append([i])
+
+# --- Step 4: Display the clusters ---
+for idx, cluster in enumerate(clusters):
+    print(f"Cluster {idx + 1}:")
+    for doc_index in cluster:
+        print(f"  {filenames[doc_index]}")
+    print()
+
+
+
+files:-
+Artificial intelligence and machine learning are transforming technology.
+Computers can now recognize images, translate languages, and make predictions.
+These technologies are widely used in data analysis and automation.
+
+
+Machine learning algorithms help computers learn from data.
+Applications include image recognition, natural language processing, and robotics.
+Artificial intelligence is shaping the future of technology.
+
+Football is one of the most popular sports in the world.
+Players train daily to improve their fitness and coordination.
+Major tournaments like the World Cup attract millions of fans.
+
+Regular exercise and a balanced diet are important for good health.
+Physical activity helps reduce the risk of chronic diseases.
+Doctors recommend at least thirty minutes of exercise every day.
+
+The weather today is cloudy with a chance of rain in the evening.
+Meteorologists use data from satellites to predict temperature and rainfall.
+Climate change is affecting weather patterns across the globe.
+Regular exercise and a balanced diet are important for good health.
+Players train daily to improve their fitness and coordination.
+Major tournaments like the World Cup attract millions of fans.
